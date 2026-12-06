@@ -296,7 +296,13 @@ function renderSection(id, verseKey){
       ${prev ? `<a href="#${prev.id}">← ముందటి<b>${esc(prev.title)}</b></a>` : '<span style="flex:1"></span>'}
       ${next ? `<a class="next" href="#${next.id}">తర్వాతి →<b>${esc(next.title)}</b></a>` : '<a class="next" href="#">ముఖపత్రం →<b>శ్రీమద్భగవద్గీత</b></a>'}
     </nav>`;
-  $('#playAll').onclick = () => { setOpt('cont', true); const first = $('.sloka'); if (first) play(first); };
+  $('#playAll').onclick = () => {
+    setOpt('cont', true);
+    // when the chapter recording begins part-way (e.g. chapter 13 from sloka 18), start where the voice starts
+    const cards = [...document.querySelectorAll('.sloka')], recd = cards.find(c => recOf(c.dataset.key));
+    const first = recd && !recOf(cards[0].dataset.key) ? recd : cards[0];
+    if (first) play(first);
+  };
   if (FULLREC[id]) setupFixer(id);
   $('#stopAll').onclick = () => stop();
   store.set('last', id);
